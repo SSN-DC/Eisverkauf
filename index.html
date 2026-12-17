@@ -54,7 +54,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Header – iOS-freundlich ohne Blur-Matsch */
+    /* Sticky Header */
     .header {
       position: sticky;
       top: 0;
@@ -81,6 +81,21 @@
       color: var(--text-secondary);
       margin-top: 2px;
       line-height: 1.2;
+    }
+
+    .undo-btn,
+    .tile,
+    .tile-minus,
+    .tab-btn,
+    .money-btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger,
+    .tip-toggle-btn,
+    .counter-toggle {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .undo-btn {
@@ -144,9 +159,6 @@
       text-align: left;
       color: var(--text);
       cursor: pointer;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
       transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
     }
 
@@ -436,7 +448,7 @@
       font-weight: 600;
     }
 
-    /* Footer Watermark – fest ganz unten im Seitenfluss */
+    /* Footer Watermark */
     .footer-watermark {
       margin: 28px 0 12px;
       padding-top: 12px;
@@ -824,7 +836,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Generiert ein echtes 180x180 PNG als App-Icon für iOS Homescreen & Browser-Tab
     (function generateAppIcon() {
       try {
         const size = 180;
@@ -1007,6 +1018,10 @@
                 ${qty > 0 ? `<button class="tile-minus" type="button" data-minus="${p.id}">−</button>` : ""}
               </div>
             `;
+
+            tile.addEventListener("dblclick", (e) => {
+              e.preventDefault();
+            });
 
             let pressTimer = null;
             let longPressed = false;
