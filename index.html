@@ -2,26 +2,24 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Eis-Kasse" />
   <meta name="theme-color" content="#000000" />
   <title>Eis-Kasse</title>
 
-  <!-- Echtes Apple-like Eis-App-Icon als SVG Data-URI -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231c1c1e'/%3E%3Cstop offset='100%25' stop-color='%23000000'/%3E%3C/linearGradient%3E%3ClinearGradient id='scoop' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2364d2ff'/%3E%3Cstop offset='100%25' stop-color='%230a84ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='cone' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffd60a'/%3E%3Cstop offset='100%25' stop-color='%23ff9f0a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Cpath d='M62 96 L118 96 L90 154 Z' fill='url(%23cone)'/%3E%3Ccircle cx='90' cy='72' r='32' fill='url(%23scoop)'/%3E%3Ccircle cx='72' cy='84' r='16' fill='%23ff375f'/%3E%3Ccircle cx='108' cy='84' r='16' fill='%23bf5af2'/%3E%3Ccircle cx='90' cy='48' r='12' fill='%2330d158'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231c1c1e'/%3E%3Cstop offset='100%25' stop-color='%23000000'/%3E%3C/linearGradient%3E%3ClinearGradient id='scoop' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2364d2ff'/%3E%3Cstop offset='100%25' stop-color='%230a84ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='cone' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffd60a'/%3E%3Cstop offset='100%25' stop-color='%23ff9f0a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Cpath d='M62 96 L118 96 L90 154 Z' fill='url(%23cone)'/%3E%3Ccircle cx='90' cy='72' r='32' fill='url(%23scoop)'/%3E%3Ccircle cx='72' cy='84' r='16' fill='%23ff375f'/%3E%3Ccircle cx='108' cy='84' r='16' fill='%23bf5af2'/%3E%3Ccircle cx='90' cy='48' r='12' fill='%2330d158'/%3E%3C/svg%3E" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
+  <link id="dynamicTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
 
   <style>
     :root {
       --bg: #000000;
       --surface: #1c1c1e;
       --surface-elevated: #2c2c2e;
-      --surface-pressed: #3a3a3c;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
       --text: #ffffff;
-      --text-secondary: #8e8e93;
+      --text-secondary: #98989f;
       --blue: #0a84ff;
       --blue-soft: rgba(10, 132, 255, 0.18);
       --green: #30d158;
@@ -32,30 +30,31 @@
       --orange-soft: rgba(255, 159, 10, 0.18);
       --radius-lg: 18px;
       --radius-md: 14px;
-      --radius-sm: 10px;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
-    html, body {
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
 
-    body {
-      padding-bottom: 150px;
-    }
-
-    /* Header */
+    /* Sticky Header – iOS-freundlich ohne Blur-Matsch */
     .header {
       position: sticky;
       top: 0;
@@ -63,10 +62,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 12px;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      gap: 12px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      background: #0e0e10;
       border-bottom: 0.5px solid var(--border);
     }
 
@@ -74,12 +72,15 @@
       font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
     }
 
     .header-sub {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-secondary);
-      margin-top: 1px;
+      margin-top: 2px;
+      line-height: 1.2;
     }
 
     .undo-btn {
@@ -87,41 +88,41 @@
       color: var(--red);
       border: 0.5px solid rgba(255, 69, 58, 0.35);
       border-radius: 999px;
-      padding: 8px 14px;
+      min-height: 36px;
+      padding: 0 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      flex-shrink: 0;
     }
     .undo-btn:active { transform: scale(0.95); }
     .undo-btn:disabled { opacity: 0.35; cursor: default; }
 
-    /* Container & Views */
+    /* Container */
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 14px 14px 0;
+      padding: 12px 14px calc(110px + env(safe-area-inset-bottom, 0px));
     }
 
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Hint */
     .hint-bar {
       font-size: 12px;
       color: var(--text-secondary);
       text-align: center;
-      margin: 2px 0 12px;
+      margin: 2px 0 14px;
     }
 
-    /* Category */
+    /* Categories & Grid */
     .cat-title {
       font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-secondary);
-      margin: 14px 4px 8px;
+      margin: 16px 4px 8px;
     }
 
     .grid {
@@ -136,13 +137,16 @@
       border: 0.5px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 14px 13px;
-      min-height: 92px;
+      min-height: 98px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
       color: var(--text);
       cursor: pointer;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
     }
 
@@ -152,15 +156,15 @@
     }
 
     .tile.in-cart {
-      border-color: rgba(10, 132, 255, 0.7);
-      background: rgba(10, 132, 255, 0.12);
+      border-color: rgba(10, 132, 255, 0.78);
+      background: rgba(10, 132, 255, 0.14);
     }
 
     .tile-name {
       font-size: 15px;
       font-weight: 600;
       line-height: 1.25;
-      padding-right: 26px;
+      padding-right: 28px;
     }
 
     .tile-bottom {
@@ -171,7 +175,7 @@
     }
 
     .tile-price {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--blue);
     }
@@ -196,11 +200,11 @@
     .tile-minus {
       background: var(--surface-elevated);
       color: var(--text);
-      border: none;
-      border-radius: 8px;
-      width: 28px;
-      height: 28px;
-      font-size: 18px;
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
       line-height: 1;
       display: flex;
       align-items: center;
@@ -213,21 +217,19 @@
       position: fixed;
       left: 12px;
       right: 12px;
-      bottom: 84px;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       z-index: 25;
       max-width: 656px;
       margin: 0 auto;
-      background: rgba(28, 28, 30, 0.92);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(28, 28, 30, 0.98);
+      border: 0.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
     }
 
     .cart-dock.hidden { display: none; }
@@ -238,7 +240,7 @@
     }
 
     .cart-info-sum {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -254,8 +256,9 @@
       color: var(--text);
       border: 0.5px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 14px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -265,7 +268,8 @@
       color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 11px 18px;
+      min-height: 44px;
+      padding: 0 18px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
@@ -313,7 +317,7 @@
       justify-content: space-between;
       padding: 10px 0;
       border-bottom: 0.5px solid var(--border);
-      font-size: 14px;
+      font-size: 15px;
     }
     .row-item:last-child { border-bottom: none; }
 
@@ -321,7 +325,7 @@
       background: var(--surface);
       border: 0.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 10px;
     }
 
@@ -343,13 +347,13 @@
     }
 
     .history-items {
-      font-size: 13px;
+      font-size: 14px;
       color: #d1d1d6;
       line-height: 1.4;
     }
 
     .history-meta {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 12px;
       color: var(--text-secondary);
       display: flex;
@@ -360,13 +364,13 @@
     .badge-tip {
       color: var(--orange);
       background: var(--orange-soft);
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 11px;
+      font-size: 12px;
     }
 
-    /* Collapsible Cash Counter */
+    /* Cash Counter */
     .counter-toggle {
       width: 100%;
       background: none;
@@ -377,7 +381,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0;
+      padding: 4px 0;
       cursor: pointer;
     }
 
@@ -403,26 +407,26 @@
     }
 
     .denom-label {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       color: #e5e5ea;
     }
 
     .denom-input {
-      width: 56px;
+      width: 58px;
       background: var(--bg);
       color: var(--text);
       border: 0.5px solid var(--border);
       border-radius: 8px;
-      padding: 5px 6px;
+      padding: 6px;
       text-align: center;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 600;
     }
 
     .diff-box {
       margin-top: 12px;
-      padding: 10px 12px;
+      padding: 12px;
       border-radius: 12px;
       background: var(--surface-elevated);
       display: flex;
@@ -432,64 +436,65 @@
       font-weight: 600;
     }
 
-    /* Bottom Watermark + Tab Bar */
-    .watermark {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 62px;
+    /* Footer Watermark – fest ganz unten im Seitenfluss */
+    .footer-watermark {
+      margin: 28px 0 12px;
+      padding-top: 12px;
       text-align: center;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.28);
-      pointer-events: none;
-      z-index: 20;
+      color: rgba(255, 255, 255, 0.34);
     }
 
+    /* Bottom Tab Bar */
     .tab-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 30;
-      height: 60px;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      background: rgba(18, 18, 20, 0.88);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: #141416;
       border-top: 0.5px solid var(--border);
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
-      justify-content: space-around;
     }
 
     .tab-btn {
-      flex: 1;
-      height: 100%;
       background: none;
       border: none;
       color: var(--text-secondary);
       font-size: 11px;
       font-weight: 600;
+      line-height: 1.15;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
+      padding: 4px 0;
       cursor: pointer;
     }
-    .tab-btn .icon { font-size: 19px; line-height: 1; }
-    .tab-btn.active { color: var(--blue); }
+
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .tab-btn.active {
+      color: var(--blue);
+    }
 
     /* Modal Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -502,7 +507,7 @@
       background: #1c1c1e;
       border-top: 0.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 24px 24px 0 0;
-      padding: 18px 18px 26px;
+      padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
     }
 
     .sheet-title {
@@ -513,7 +518,7 @@
     }
 
     .sheet-sub {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-secondary);
       text-align: center;
       margin-bottom: 14px;
@@ -531,7 +536,7 @@
       color: var(--text);
       border: 0.5px solid var(--border);
       border-radius: 12px;
-      padding: 12px 6px;
+      min-height: 46px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
@@ -554,17 +559,17 @@
       color: var(--text);
       border: 0.5px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      min-height: 46px;
+      padding: 0 12px;
       font-size: 16px;
       font-weight: 600;
       text-align: center;
     }
 
-    /* Single "Passt so" tip button */
     .tip-toggle-btn {
       width: 100%;
+      min-height: 46px;
       margin-bottom: 14px;
-      padding: 12px;
       border-radius: 12px;
       border: 0.5px solid var(--border);
       background: var(--surface-elevated);
@@ -572,7 +577,6 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.12s ease;
     }
     .tip-toggle-btn:disabled {
       opacity: 0.35;
@@ -605,12 +609,12 @@
 
     .toast {
       position: fixed;
-      top: 70px;
+      top: calc(68px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(44, 44, 46, 0.96);
+      background: rgba(44, 44, 46, 0.98);
       color: #fff;
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -627,7 +631,7 @@
       color: var(--red);
       border: 0.5px solid rgba(255, 69, 58, 0.35);
       border-radius: 12px;
-      padding: 12px;
+      min-height: 46px;
       font-size: 15px;
       font-weight: 600;
       width: 100%;
@@ -640,14 +644,14 @@
       gap: 10px;
     }
     .start-input {
-      width: 100px;
+      width: 108px;
       background: var(--bg);
       color: var(--text);
       border: 0.5px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
       text-align: right;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
     }
     .empty-state {
@@ -662,25 +666,22 @@
 
   <header class="header">
     <div>
-      <div class="header-title">🍦 Eis-Kasse</div>
+      <div class="header-title">Eis-Kasse</div>
       <div class="header-sub" id="headerStats">0 Verkäufe · 0,00 €</div>
     </div>
-    <button class="undo-btn" id="undoBtn" disabled>Undo</button>
+    <button class="undo-btn" id="undoBtn" type="button" disabled>Undo</button>
   </header>
 
   <main class="container">
-    <!-- TAB 1: KASSE -->
     <section id="view-pos" class="view active">
       <div class="hint-bar">Tippen = +1 · Gedrückt halten = Schnellkasse für 1 Eis</div>
       <div id="productContainer"></div>
     </section>
 
-    <!-- TAB 2: VERLAUF -->
     <section id="view-history" class="view">
       <div id="historyList"></div>
     </section>
 
-    <!-- TAB 3: ABSCHLUSS -->
     <section id="view-summary" class="view">
       <div class="stat-grid">
         <div class="stat-box">
@@ -703,15 +704,14 @@
 
       <div class="card">
         <div class="start-row">
-          <span style="font-weight:600; font-size:14px;">Startgeld anpassen (€)</span>
-          <input type="number" step="0.5" min="0" id="startCashInput" class="start-input" value="60" />
+          <span style="font-weight:600; font-size:15px;">Startgeld anpassen (€)</span>
+          <input type="number" step="0.5" min="0" inputmode="decimal" id="startCashInput" class="start-input" value="60" />
         </div>
       </div>
 
-      <!-- Münz-/Schein-Zähler -->
       <div class="card">
-        <button class="counter-toggle" id="counterToggleBtn">
-          <span>💶 Münz- & Schein-Zähler</span>
+        <button class="counter-toggle" id="counterToggleBtn" type="button">
+          <span>Münz- &amp; Schein-Zähler</span>
           <span id="counterArrow">▼</span>
         </button>
         <div class="counter-body" id="counterBody">
@@ -720,40 +720,60 @@
             <span>Gezählt (Ist): <strong id="countedVal">0,00 €</strong></span>
             <span id="diffVal" style="color: var(--text-secondary);">—</span>
           </div>
-          <button class="btn-secondary btn-block" id="clearCounterBtn">Zähler leeren</button>
+          <button class="btn-secondary btn-block" id="clearCounterBtn" type="button">Zähler leeren</button>
         </div>
       </div>
 
-      <!-- Stückliste -->
       <div class="card">
         <div style="font-weight:700; font-size:15px; margin-bottom:6px;">Stückliste für Tiefkühler</div>
         <div id="itemBreakdown"></div>
       </div>
 
-      <button class="btn-primary btn-block" id="shareBtn">Tagesabschluss teilen / kopieren</button>
+      <button class="btn-primary btn-block" id="shareBtn" type="button">Tagesabschluss teilen / kopieren</button>
       <div style="height: 10px;"></div>
-      <button class="btn-danger" id="resetDayBtn">Schicht beenden & zurücksetzen</button>
+      <button class="btn-danger" id="resetDayBtn" type="button">Schicht beenden &amp; zurücksetzen</button>
     </section>
+
+    <footer class="footer-watermark">made by Furkan</footer>
   </main>
 
-  <!-- Floating Cart Dock -->
   <div class="cart-dock hidden" id="cartDock">
     <div>
-      <div class="cart-info-label" id="cartCountLabel">0 Artikel</div>
+      <div class="cart-info-label" id="cartCountLabel">0 Eis im Warenkorb</div>
       <div class="cart-info-sum" id="cartSumLabel">0,00 €</div>
     </div>
     <div class="cart-actions">
-      <button class="btn-secondary" id="clearCartBtn">Leeren</button>
-      <button class="btn-primary" id="checkoutBtn">Kassieren</button>
+      <button class="btn-secondary" id="clearCartBtn" type="button">Leeren</button>
+      <button class="btn-primary" id="checkoutBtn" type="button">Kassieren</button>
     </div>
   </div>
 
-  <div class="watermark">made by Furkan</div>
-
-  <nav class="tab-bar">
-    <button class="tab-btn active" data-tab="pos"><span class="icon">🍦</span><span>Kasse</span></button>
-    <button class="tab-btn" data-tab="history"><span class="icon">🧾</span><span>Verlauf</span></button>
-    <button class="tab-btn" data-tab="summary"><span class="icon">📊</span><span>Abschluss</span></button>
+  <nav class="tab-bar" aria-label="Navigation">
+    <button class="tab-btn active" data-tab="pos" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+        <line x1="8" y1="15" x2="10" y2="15"/>
+      </svg>
+      <span>Kasse</span>
+    </button>
+    <button class="tab-btn" data-tab="history" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="13" y2="17"/>
+      </svg>
+      <span>Verlauf</span>
+    </button>
+    <button class="tab-btn" data-tab="summary" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <span>Abschluss</span>
+    </button>
   </nav>
 
   <!-- Checkout Modal -->
@@ -763,19 +783,19 @@
       <div class="sheet-sub" id="modalSub">Zu zahlen: 0,00 €</div>
 
       <div class="quick-money">
-        <button class="money-btn" data-exact="1">Passend</button>
-        <button class="money-btn" data-amount="500">5 €</button>
-        <button class="money-btn" data-amount="1000">10 €</button>
-        <button class="money-btn" data-amount="2000">20 €</button>
-        <button class="money-btn" data-amount="5000">50 €</button>
-        <button class="money-btn" id="customFocusBtn">Anderer</button>
+        <button class="money-btn" data-exact="1" type="button">Passend</button>
+        <button class="money-btn" data-amount="500" type="button">5 €</button>
+        <button class="money-btn" data-amount="1000" type="button">10 €</button>
+        <button class="money-btn" data-amount="2000" type="button">20 €</button>
+        <button class="money-btn" data-amount="5000" type="button">50 €</button>
+        <button class="money-btn" id="customFocusBtn" type="button">Anderer</button>
       </div>
 
       <div class="custom-input-row">
         <input type="number" step="0.01" min="0" inputmode="decimal" class="custom-input" id="givenInput" placeholder="Gegeben (€)" />
       </div>
 
-      <button class="tip-toggle-btn" id="passtSoBtn" disabled>Passt so (Rest als Trinkgeld)</button>
+      <button class="tip-toggle-btn" id="passtSoBtn" type="button" disabled>Passt so</button>
 
       <div class="change-box">
         <div class="change-label" id="changeLabel">Rückgeld</div>
@@ -783,8 +803,8 @@
       </div>
 
       <div style="display:flex; gap:8px;">
-        <button class="btn-secondary" style="flex:1;" id="cancelCheckoutBtn">Abbrechen</button>
-        <button class="btn-primary" style="flex:2;" id="confirmSaleBtn">Abschließen</button>
+        <button class="btn-secondary" style="flex:1;" id="cancelCheckoutBtn" type="button">Abbrechen</button>
+        <button class="btn-primary" style="flex:2;" id="confirmSaleBtn" type="button">Abschließen</button>
       </div>
     </div>
   </div>
@@ -795,8 +815,8 @@
       <div class="sheet-title" id="confirmTitle">Bestätigen</div>
       <div class="sheet-sub" id="confirmText">Möchtest du wirklich fortfahren?</div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-secondary" style="flex:1;" id="confirmCancelBtn">Abbrechen</button>
-        <button class="btn-danger" style="flex:1;" id="confirmOkBtn">Ja, löschen</button>
+        <button class="btn-secondary" style="flex:1;" id="confirmCancelBtn" type="button">Abbrechen</button>
+        <button class="btn-danger" style="flex:1;" id="confirmOkBtn" type="button">Ja, löschen</button>
       </div>
     </div>
   </div>
@@ -804,8 +824,63 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // Generiert ein echtes 180x180 PNG als App-Icon für iOS Homescreen & Browser-Tab
+    (function generateAppIcon() {
+      try {
+        const size = 180;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+
+        const bg = ctx.createLinearGradient(0, 0, size, size);
+        bg.addColorStop(0, "#1c1c1e");
+        bg.addColorStop(1, "#000000");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, size, size);
+
+        const cone = ctx.createLinearGradient(0, 95, 0, 158);
+        cone.addColorStop(0, "#ffd60a");
+        cone.addColorStop(1, "#ff9f0a");
+        ctx.fillStyle = cone;
+        ctx.beginPath();
+        ctx.moveTo(60, 94);
+        ctx.lineTo(120, 94);
+        ctx.lineTo(90, 156);
+        ctx.closePath();
+        ctx.fill();
+
+        const scoop = ctx.createLinearGradient(0, 40, 0, 100);
+        scoop.addColorStop(0, "#64d2ff");
+        scoop.addColorStop(1, "#0a84ff");
+        ctx.fillStyle = scoop;
+        ctx.beginPath();
+        ctx.arc(90, 72, 32, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ff375f";
+        ctx.beginPath();
+        ctx.arc(70, 84, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#bf5af2";
+        ctx.beginPath();
+        ctx.arc(110, 84, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#30d158";
+        ctx.beginPath();
+        ctx.arc(90, 46, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pngUrl = c.toDataURL("image/png");
+        document.getElementById("dynamicFavicon").href = pngUrl;
+        document.getElementById("dynamicTouchIcon").href = pngUrl;
+      } catch (e) {}
+    })();
+
     (function () {
-      const STORAGE_KEY = "eis_kasse_furkan_v3";
+      const STORAGE_KEY = "eis_kasse_furkan_v5";
 
       const PRODUCTS = [
         { id: "bj_cd", cat: "Ben & Jerry's", name: "Cookie Dough", price: 430 },
@@ -836,14 +911,10 @@
         { cents: 10,   label: "0,10 €" }
       ];
 
-      let state = {
-        startCashCents: 6000,
-        sales: [],
-        counts: {}
-      };
-
+      let state = { startCashCents: 6000, sales: [], counts: {} };
       let cart = {};
       let activeCheckoutCart = null;
+      let isQuickCheckout = false;
       let givenCents = 0;
       let tipMode = false;
       let confirmCallback = null;
@@ -854,13 +925,13 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("eis_kasse_furkan_v4") || localStorage.getItem("eis_kasse_furkan_v3");
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (typeof parsed.startCashCents === "number") state.startCashCents = parsed.startCashCents;
+            if (typeof parsed.startCashCents === "number") state.startCashCents = Math.round(parsed.startCashCents);
             if (Array.isArray(parsed.sales)) {
               state.sales = parsed.sales.map(s => ({
-                id: s.id || Date.now() + Math.random(),
+                id: s.id || (Date.now() + Math.random()),
                 time: s.time || "",
                 items: s.items || {},
                 iceCents: Math.round(s.iceCents || 0),
@@ -933,39 +1004,50 @@
               <div class="tile-name">${p.name}</div>
               <div class="tile-bottom">
                 <div class="tile-price">${fmt(p.price)}</div>
-                ${qty > 0 ? `<button class="tile-minus" data-minus="${p.id}">−</button>` : ""}
+                ${qty > 0 ? `<button class="tile-minus" type="button" data-minus="${p.id}">−</button>` : ""}
               </div>
             `;
 
-            // Long Press = Schnellkasse für 1 Eis; kurzer Tipp = +1
             let pressTimer = null;
             let longPressed = false;
-            let moved = false;
-
-            const startPress = (e) => {
-              if (e.target.dataset.minus) return;
-              longPressed = false;
-              moved = false;
-              tile.classList.add("pressing");
-              pressTimer = setTimeout(() => {
-                longPressed = true;
-                tile.classList.remove("pressing");
-                vibrate(25);
-                openCheckout({ [p.id]: 1 }, `Schnellkasse: ${p.name}`);
-              }, 450);
-            };
+            let startY = 0;
+            let scrolled = false;
 
             const cancelPress = () => {
               clearTimeout(pressTimer);
               tile.classList.remove("pressing");
             };
 
-            tile.addEventListener("pointerdown", startPress);
-            tile.addEventListener("pointermove", () => { moved = true; cancelPress(); });
+            tile.addEventListener("pointerdown", (e) => {
+              if (e.target.closest("[data-minus]")) return;
+              longPressed = false;
+              scrolled = false;
+              startY = e.clientY;
+              tile.classList.add("pressing");
+              pressTimer = setTimeout(() => {
+                if (!scrolled) {
+                  longPressed = true;
+                  tile.classList.remove("pressing");
+                  vibrate(25);
+                  openCheckout({ [p.id]: 1 }, `Schnellkasse: ${p.name}`, true);
+                }
+              }, 450);
+            });
+
+            tile.addEventListener("pointermove", (e) => {
+              if (Math.abs(e.clientY - startY) > 10) {
+                scrolled = true;
+                cancelPress();
+              }
+            });
+
+            tile.addEventListener("pointercancel", cancelPress);
             tile.addEventListener("pointerleave", cancelPress);
+
             tile.addEventListener("pointerup", (e) => {
+              const minusBtn = e.target.closest("[data-minus]");
               cancelPress();
-              if (e.target.dataset.minus) {
+              if (minusBtn) {
                 cart[p.id] = Math.max(0, (cart[p.id] || 0) - 1);
                 if (cart[p.id] === 0) delete cart[p.id];
                 vibrate(10);
@@ -973,7 +1055,7 @@
                 renderCartDock();
                 return;
               }
-              if (!longPressed && !moved) {
+              if (!longPressed && !scrolled) {
                 cart[p.id] = (cart[p.id] || 0) + 1;
                 vibrate(12);
                 renderProducts();
@@ -991,22 +1073,19 @@
       function renderCartDock() {
         const { count, sum } = getCartTotals(cart);
         const dock = document.getElementById("cartDock");
-        if (count === 0) {
-          dock.classList.add("hidden");
-          return;
-        }
-        const activeTab = document.querySelector(".tab-btn.active").dataset.tab;
-        if (activeTab !== "pos") {
+        const activeTab = document.querySelector(".tab-btn.active")?.dataset.tab;
+        if (count === 0 || activeTab !== "pos") {
           dock.classList.add("hidden");
           return;
         }
         dock.classList.remove("hidden");
-        document.getElementById("cartCountLabel").textContent = `${count} ${count === 1 ? "Eis" : "Eis"} im Warenkorb`;
+        document.getElementById("cartCountLabel").textContent = `${count} Eis im Warenkorb`;
         document.getElementById("cartSumLabel").textContent = fmt(sum);
       }
 
-      function openCheckout(cObj, customTitle) {
+      function openCheckout(cObj, customTitle, quickFlag) {
         activeCheckoutCart = { ...cObj };
+        isQuickCheckout = Boolean(quickFlag);
         const { sum } = getCartTotals(activeCheckoutCart);
         givenCents = sum;
         tipMode = false;
@@ -1021,6 +1100,7 @@
       function closeCheckout() {
         document.getElementById("checkoutModal").classList.remove("open");
         activeCheckoutCart = null;
+        isQuickCheckout = false;
       }
 
       function updateCheckoutUI() {
@@ -1032,14 +1112,12 @@
         if (diff > 0) {
           passtBtn.disabled = false;
           passtBtn.classList.toggle("active", tipMode);
-          passtBtn.textContent = tipMode
-            ? `Passt so aktiv (+${fmt(diff)} Trinkgeld)`
-            : `Passt so (+${fmt(diff)} als Trinkgeld)`;
+          passtBtn.textContent = tipMode ? `Passt so (${fmt(diff)} Trinkgeld)` : "Passt so";
         } else {
           tipMode = false;
           passtBtn.disabled = true;
           passtBtn.classList.remove("active");
-          passtBtn.textContent = "Passt so (Rest als Trinkgeld)";
+          passtBtn.textContent = "Passt so";
         }
 
         const changeLabel = document.getElementById("changeLabel");
@@ -1064,7 +1142,7 @@
 
         document.querySelectorAll(".money-btn").forEach(b => b.classList.remove("selected"));
         const exactBtn = document.querySelector('.money-btn[data-exact="1"]');
-        if (givenCents === sum) exactBtn.classList.add("selected");
+        if (exactBtn && givenCents === sum) exactBtn.classList.add("selected");
         document.querySelectorAll(".money-btn[data-amount]").forEach(b => {
           if (parseInt(b.dataset.amount, 10) === givenCents) b.classList.add("selected");
         });
@@ -1090,14 +1168,13 @@
           tipCents
         });
 
-        const wasQuick = document.getElementById("modalTitle").textContent.startsWith("Schnellkasse");
-        if (!wasQuick) cart = {};
+        if (!isQuickCheckout) cart = {};
 
         saveState();
         closeCheckout();
         renderAll();
         vibrate(20);
-        showToast(tipCents > 0 ? `Gebucht (+${fmt(tipCents)} Trinkgeld)` : "Verkauf gebucht ✓");
+        showToast(tipCents > 0 ? `Gebucht (+${fmt(tipCents)} Trinkgeld)` : "Verkauf gebucht");
       }
 
       function renderHistory() {
@@ -1120,7 +1197,7 @@
               <div class="history-items">${desc}</div>
               <div class="history-meta">
                 <span>${s.tipCents > 0 ? `<span class="badge-tip">+${fmt(s.tipCents)} Trinkgeld</span>` : "Barzahlung"}</span>
-                <button class="undo-btn" style="padding:4px 10px; font-size:12px;" data-del-id="${s.id}">Löschen</button>
+                <button class="undo-btn" type="button" style="min-height:30px; padding:0 10px; font-size:12px;" data-del-id="${s.id}">Löschen</button>
               </div>
             </div>
           `;
@@ -1164,7 +1241,7 @@
         const bd = document.getElementById("itemBreakdown");
         const entries = PRODUCTS.filter(p => (itemCounts[p.id] || 0) > 0);
         if (entries.length === 0) {
-          bd.innerHTML = `<div style="color:var(--text-secondary); font-size:13px;">Noch kein Eis verkauft.</div>`;
+          bd.innerHTML = `<div style="color:var(--text-secondary); font-size:14px;">Noch kein Eis verkauft.</div>`;
         } else {
           bd.innerHTML = entries.map(p => `
             <div class="row-item">
@@ -1198,7 +1275,9 @@
         } else {
           grid.querySelectorAll("input").forEach(inp => {
             const c = inp.dataset.cents;
-            inp.value = state.counts[c] ? state.counts[c] : "";
+            if (document.activeElement !== inp) {
+              inp.value = state.counts[c] ? state.counts[c] : "";
+            }
           });
         }
         updateDiffDisplay(sollCents);
@@ -1218,7 +1297,7 @@
         }
         const diff = counted - sollCents;
         if (diff === 0) {
-          diffEl.textContent = "Passt exakt ✓";
+          diffEl.textContent = "Passt exakt";
           diffEl.style.color = "var(--green)";
         } else if (diff > 0) {
           diffEl.textContent = `+${fmt(diff)}`;
@@ -1244,13 +1323,13 @@
         renderSummary();
       }
 
-      // Events
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
           document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "instant" });
           renderCartDock();
           renderSummary();
         });
@@ -1270,7 +1349,7 @@
         renderCartDock();
       });
 
-      document.getElementById("checkoutBtn").addEventListener("click", () => openCheckout(cart));
+      document.getElementById("checkoutBtn").addEventListener("click", () => openCheckout(cart, "Kassieren", false));
 
       document.querySelectorAll(".money-btn[data-exact]").forEach(b => {
         b.addEventListener("click", () => {
@@ -1337,7 +1416,7 @@
         const { iceCents, tipCents, itemCounts, sollCents } = getTotals();
         const dateStr = new Date().toLocaleDateString("de-DE");
         const lines = [
-          `🍦 Eis-Abschluss (${dateStr})`,
+          `Eis-Abschluss (${dateStr})`,
           `Verkäufe: ${state.sales.length}`,
           `Eis-Umsatz (abzugeben): ${fmt(iceCents)}`,
           `Trinkgeld: ${fmt(tipCents)}`,
@@ -1353,7 +1432,7 @@
         if (navigator.share) {
           navigator.share({ title: "Eis-Abschluss", text }).catch(() => {});
         } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(() => showToast("In Zwischenablage kopiert!"));
+          navigator.clipboard.writeText(text).then(() => showToast("In Zwischenablage kopiert"));
         } else {
           showToast("Kopieren nicht unterstützt");
         }
