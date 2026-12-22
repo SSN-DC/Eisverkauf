@@ -50,7 +50,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Header */
     .header {
       position: sticky;
       top: 0;
@@ -109,7 +108,6 @@
     .undo-btn:active { transform: scale(0.95); }
     .undo-btn:disabled { opacity: 0.35; cursor: default; }
 
-    /* Container */
     .container {
       max-width: 680px;
       margin: 0 auto;
@@ -126,7 +124,6 @@
       margin: 2px 0 14px;
     }
 
-    /* Categories & Grid */
     .cat-title {
       font-size: 12px;
       font-weight: 600;
@@ -220,7 +217,6 @@
       cursor: pointer;
     }
 
-    /* Cart Dock */
     .cart-dock {
       position: fixed;
       left: 12px;
@@ -239,25 +235,11 @@
       gap: 10px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
     }
-
     .cart-dock.hidden { display: none; }
 
-    .cart-info-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .cart-info-sum {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .cart-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .cart-info-label { font-size: 12px; color: var(--text-secondary); }
+    .cart-info-sum { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .cart-actions { display: flex; gap: 8px; align-items: center; }
 
     .btn-secondary {
       background: var(--surface-elevated);
@@ -284,7 +266,6 @@
     }
     .btn-primary:active, .btn-secondary:active { transform: scale(0.96); }
 
-    /* Cards & Lists */
     .card {
       background: var(--surface);
       border: 0.5px solid var(--border);
@@ -307,17 +288,8 @@
       padding: 14px;
     }
 
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .stat-value {
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 4px;
-      letter-spacing: -0.02em;
-    }
+    .stat-label { font-size: 12px; color: var(--text-secondary); }
+    .stat-value { font-size: 22px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
 
     .row-item {
       display: flex;
@@ -337,29 +309,10 @@
       margin-bottom: 10px;
     }
 
-    .history-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .history-time {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .history-sum {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .history-items {
-      font-size: 14px;
-      color: #d1d1d6;
-      line-height: 1.4;
-    }
-
+    .history-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .history-time { font-size: 12px; color: var(--text-secondary); }
+    .history-sum { font-size: 16px; font-weight: 700; }
+    .history-items { font-size: 14px; color: #d1d1d6; line-height: 1.4; }
     .history-meta {
       margin-top: 8px;
       font-size: 12px;
@@ -378,7 +331,6 @@
       font-size: 12px;
     }
 
-    /* Cash Counter */
     .counter-toggle {
       width: 100%;
       background: none;
@@ -393,18 +345,10 @@
       cursor: pointer;
     }
 
-    .counter-body {
-      margin-top: 12px;
-      display: none;
-    }
+    .counter-body { margin-top: 12px; display: none; }
     .counter-body.open { display: block; }
 
-    .denom-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
+    .denom-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .denom-row {
       display: flex;
       align-items: center;
@@ -413,13 +357,7 @@
       border-radius: 10px;
       padding: 6px 10px;
     }
-
-    .denom-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #e5e5ea;
-    }
-
+    .denom-label { font-size: 14px; font-weight: 600; color: #e5e5ea; }
     .denom-input {
       width: 58px;
       background: var(--bg);
@@ -444,7 +382,6 @@
       font-weight: 600;
     }
 
-    /* Footer Watermark */
     .footer-watermark {
       margin: 28px 0 12px;
       padding-top: 12px;
@@ -455,7 +392,6 @@
       color: rgba(255, 255, 255, 0.34);
     }
 
-    /* Bottom Tab Bar */
     .tab-bar {
       position: fixed;
       left: 0;
@@ -485,19 +421,9 @@
       padding: 4px 0;
       cursor: pointer;
     }
+    .tab-btn svg { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+    .tab-btn.active { color: var(--blue); }
 
-    .tab-btn svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .tab-btn.active {
-      color: var(--blue);
-    }
-
-    /* Modal Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -512,33 +438,18 @@
     .sheet {
       width: 100%;
       max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
       background: #1c1c1e;
       border-top: 0.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 24px 24px 0 0;
       padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
     }
 
-    .sheet-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      text-align: center;
-    }
+    .sheet-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; text-align: center; }
+    .sheet-sub { font-size: 14px; color: var(--text-secondary); text-align: center; margin-bottom: 14px; }
 
-    .sheet-sub {
-      font-size: 14px;
-      color: var(--text-secondary);
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .quick-money {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .quick-money { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .money-btn {
       background: var(--surface-elevated);
       color: var(--text);
@@ -549,18 +460,9 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .money-btn.selected {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: var(--blue);
-    }
+    .money-btn.selected { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
 
-    .custom-input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .custom-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .custom-input {
       flex: 1;
       background: var(--bg);
@@ -586,15 +488,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .tip-toggle-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-    .tip-toggle-btn.active {
-      background: var(--orange-soft);
-      border-color: var(--orange);
-      color: var(--orange);
-    }
+    .tip-toggle-btn:disabled { opacity: 0.35; cursor: default; }
+    .tip-toggle-btn.active { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
 
     .change-box {
       background: var(--green-soft);
@@ -604,16 +499,8 @@
       text-align: center;
       margin-bottom: 14px;
     }
-    .change-label {
-      font-size: 12px;
-      color: var(--green);
-    }
-    .change-val {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -0.02em;
-    }
+    .change-label { font-size: 12px; color: var(--green); }
+    .change-val { font-size: 32px; font-weight: 800; color: var(--green); letter-spacing: -0.02em; }
 
     .toast {
       position: fixed;
@@ -645,12 +532,7 @@
       width: 100%;
       cursor: pointer;
     }
-    .start-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .start-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .start-input {
       width: 108px;
       background: var(--bg);
@@ -662,18 +544,23 @@
       font-size: 16px;
       font-weight: 600;
     }
-    .empty-state {
-      text-align: center;
-      color: var(--text-secondary);
-      padding: 36px 16px;
+    .empty-state { text-align: center; color: var(--text-secondary); padding: 36px 16px; font-size: 14px; }
+
+    .cheat-preview {
+      background: var(--surface-elevated);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       font-size: 14px;
+      line-height: 1.45;
     }
   </style>
 </head>
 <body>
 
   <header class="header">
-    <div>
+    <div id="secretAdminTrigger" style="cursor:pointer;">
       <div class="header-title">Eis-Kasse</div>
       <div class="header-sub" id="headerStats">0 Verkäufe · 0,00 €</div>
     </div>
@@ -817,6 +704,42 @@
     </div>
   </div>
 
+  <!-- Admin PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="sheet">
+      <div class="sheet-title">Admin</div>
+      <div class="sheet-sub">Passwort eingeben</div>
+      <div class="custom-input-row">
+        <input type="password" inputmode="numeric" maxlength="8" class="custom-input" id="adminPinInput" placeholder="Passwort" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" style="flex:1;" id="cancelPinBtn" type="button">Abbrechen</button>
+        <button class="btn-primary" style="flex:1;" id="confirmPinBtn" type="button">Öffnen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Panel (nur Schummel-Modus) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="sheet">
+      <div class="sheet-title">Schummel-Modus</div>
+      <div class="sheet-sub" id="cheatStartInfo">Startgeld: 60,00 €</div>
+
+      <div class="custom-input-row">
+        <input type="number" step="0.10" min="0" inputmode="decimal" class="custom-input" id="cheatCashInput" placeholder="Ist-Betrag in Kasse (€)" />
+      </div>
+
+      <div class="cheat-preview" id="cheatPreview">
+        Gib den aktuellen Kassenstand ein, um den Umsatz zu simulieren.
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" style="flex:1;" id="closeAdminBtn" type="button">Schließen</button>
+        <button class="btn-primary" style="flex:2;" id="applyCheatBtn" type="button">Verkäufe buchen</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Confirm Modal -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="sheet">
@@ -887,7 +810,8 @@
     })();
 
     (function () {
-      const STORAGE_KEY = "eis_kasse_furkan_v5";
+      const STORAGE_KEY = "eis_kasse_furkan_v6";
+      const ADMIN_PIN = "1612";
 
       const PRODUCTS = [
         { id: "bj_cd", cat: "Ben & Jerry's", name: "Cookie Dough", price: 430 },
@@ -925,6 +849,8 @@
       let givenCents = 0;
       let tipMode = false;
       let confirmCallback = null;
+      let tapTimestamps = [];
+      let lastCheatPlan = null;
 
       function fmt(cents) {
         return (Math.round(cents) / 100).toFixed(2).replace(".", ",") + " €";
@@ -932,7 +858,10 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("eis_kasse_furkan_v4") || localStorage.getItem("eis_kasse_furkan_v3");
+          const raw = localStorage.getItem(STORAGE_KEY)
+            || localStorage.getItem("eis_kasse_furkan_v5")
+            || localStorage.getItem("eis_kasse_furkan_v4")
+            || localStorage.getItem("eis_kasse_furkan_v3");
           if (raw) {
             const parsed = JSON.parse(raw);
             if (typeof parsed.startCashCents === "number") state.startCashCents = Math.round(parsed.startCashCents);
@@ -1015,9 +944,7 @@
               </div>
             `;
 
-            tile.addEventListener("dblclick", (e) => {
-              e.preventDefault();
-            });
+            tile.addEventListener("dblclick", (e) => e.preventDefault());
 
             let pressTimer = null;
             let longPressed = false;
@@ -1286,9 +1213,7 @@
         } else {
           grid.querySelectorAll("input").forEach(inp => {
             const c = inp.dataset.cents;
-            if (document.activeElement !== inp) {
-              inp.value = state.counts[c] ? state.counts[c] : "";
-            }
+            if (document.activeElement !== inp) inp.value = state.counts[c] ? state.counts[c] : "";
           });
         }
         updateDiffDisplay(sollCents);
@@ -1296,9 +1221,7 @@
 
       function updateDiffDisplay(sollCents) {
         let counted = 0;
-        for (const d of DENOMS) {
-          counted += (state.counts[d.cents] || 0) * d.cents;
-        }
+        for (const d of DENOMS) counted += (state.counts[d.cents] || 0) * d.cents;
         document.getElementById("countedVal").textContent = fmt(counted);
         const diffEl = document.getElementById("diffVal");
         if (counted === 0) {
@@ -1319,6 +1242,94 @@
         }
       }
 
+      // Unbounded Knapsack DP in 10-Cent-Schritten für exakten/maximalen Umsatz <= targetCents
+      function solveCheatSales(targetCents) {
+        const unitsTarget = Math.floor(Math.max(0, targetCents) / 10);
+        if (unitsTarget === 0) {
+          return { items: {}, iceCents: 0, tipCents: targetCents };
+        }
+
+        const priceUnits = PRODUCTS.map(p => Math.round(p.price / 10));
+        const maxUnits = Math.min(unitsTarget, 5000); // bis 500 €
+        const dp = new Int32Array(maxUnits + 1).fill(-1);
+        const parent = new Int16Array(maxUnits + 1).fill(-1);
+        const countArr = new Int16Array(maxUnits + 1).fill(0);
+        dp[0] = 0;
+
+        for (let u = 0; u <= maxUnits; u++) {
+          if (dp[u] < 0) continue;
+          for (let i = 0; i < priceUnits.length; i++) {
+            const w = priceUnits[i];
+            const nu = u + w;
+            if (nu > maxUnits) continue;
+            const nCount = countArr[u] + 1;
+            if (dp[nu] < dp[u] + w || (dp[nu] === dp[u] + w && nCount < countArr[nu])) {
+              dp[nu] = dp[u] + w;
+              parent[nu] = i;
+              countArr[nu] = nCount;
+            }
+          }
+        }
+
+        let bestU = maxUnits;
+        while (bestU > 0 && dp[bestU] < 0) bestU--;
+
+        const items = {};
+        let cur = bestU;
+        while (cur > 0 && parent[cur] !== -1) {
+          const idx = parent[cur];
+          const prod = PRODUCTS[idx];
+          items[prod.id] = (items[prod.id] || 0) + 1;
+          cur -= priceUnits[idx];
+        }
+
+        const iceCents = bestU * 10;
+        const tipCents = Math.max(0, targetCents - iceCents);
+        return { items, iceCents, tipCents };
+      }
+
+      function updateCheatPreview() {
+        const raw = parseFloat(String(document.getElementById("cheatCashInput").value).replace(",", "."));
+        const preview = document.getElementById("cheatPreview");
+        const applyBtn = document.getElementById("applyCheatBtn");
+        document.getElementById("cheatStartInfo").textContent = `Startgeld: ${fmt(state.startCashCents)}`;
+
+        if (isNaN(raw) || raw < 0) {
+          lastCheatPlan = null;
+          applyBtn.disabled = true;
+          preview.textContent = "Gib den aktuellen Kassenstand ein, um den Umsatz zu simulieren.";
+          return;
+        }
+
+        const actualCashCents = Math.round(raw * 100);
+        const targetCents = actualCashCents - state.startCashCents;
+
+        if (targetCents <= 0) {
+          lastCheatPlan = null;
+          applyBtn.disabled = true;
+          preview.innerHTML = `Ziel-Umsatz: <strong>0,00 €</strong><br><span style="color:var(--text-secondary);">Ist-Betrag liegt nicht über dem Startgeld.</span>`;
+          return;
+        }
+
+        const plan = solveCheatSales(targetCents);
+        lastCheatPlan = plan;
+        applyBtn.disabled = false;
+
+        const listStr = Object.entries(plan.items)
+          .map(([id, qty]) => {
+            const p = PRODUCTS.find(x => x.id === id);
+            return `${qty}× ${p ? p.name : id}`;
+          })
+          .join(", ") || "Keine";
+
+        preview.innerHTML = `
+          <div>Ziel-Umsatz: <strong>${fmt(targetCents)}</strong></div>
+          <div>Eis gebucht: <strong style="color:var(--blue);">${fmt(plan.iceCents)}</strong></div>
+          <div>Trinkgeld (Rest): <strong style="color:var(--orange);">${fmt(plan.tipCents)}</strong></div>
+          <div style="margin-top:6px; color:#d1d1d6;">${listStr}</div>
+        `;
+      }
+
       function openConfirm(title, text, cb) {
         document.getElementById("confirmTitle").textContent = title;
         document.getElementById("confirmText").textContent = text;
@@ -1333,6 +1344,64 @@
         renderHistory();
         renderSummary();
       }
+
+      // Secret 5x tap on header title
+      document.getElementById("secretAdminTrigger").addEventListener("click", () => {
+        const now = Date.now();
+        tapTimestamps = tapTimestamps.filter(t => now - t < 1500);
+        tapTimestamps.push(now);
+        if (tapTimestamps.length >= 5) {
+          tapTimestamps = [];
+          document.getElementById("adminPinInput").value = "";
+          document.getElementById("pinModal").classList.add("open");
+          setTimeout(() => document.getElementById("adminPinInput").focus(), 60);
+        }
+      });
+
+      document.getElementById("cancelPinBtn").addEventListener("click", () => {
+        document.getElementById("pinModal").classList.remove("open");
+      });
+
+      document.getElementById("confirmPinBtn").addEventListener("click", () => {
+        const pin = document.getElementById("adminPinInput").value.trim();
+        if (pin !== ADMIN_PIN) {
+          showToast("Falsches Passwort");
+          return;
+        }
+        document.getElementById("pinModal").classList.remove("open");
+        document.getElementById("cheatCashInput").value = "";
+        updateCheatPreview();
+        document.getElementById("adminModal").classList.add("open");
+        setTimeout(() => document.getElementById("cheatCashInput").focus(), 60);
+      });
+
+      document.getElementById("cheatCashInput").addEventListener("input", updateCheatPreview);
+
+      document.getElementById("applyCheatBtn").addEventListener("click", () => {
+        if (!lastCheatPlan) return;
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+
+        state.sales.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          time: timeStr,
+          items: { ...lastCheatPlan.items },
+          iceCents: lastCheatPlan.iceCents,
+          tipCents: lastCheatPlan.tipCents
+        });
+
+        saveState();
+        document.getElementById("adminModal").classList.remove("open");
+        renderAll();
+        vibrate(20);
+        showToast(lastCheatPlan.tipCents > 0
+          ? `Gebucht (${fmt(lastCheatPlan.iceCents)} + ${fmt(lastCheatPlan.tipCents)} Trinkgeld)`
+          : `Gebucht (${fmt(lastCheatPlan.iceCents)})`);
+      });
+
+      document.getElementById("closeAdminBtn").addEventListener("click", () => {
+        document.getElementById("adminModal").classList.remove("open");
+      });
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1473,9 +1542,7 @@
       let lastTouchEnd = 0;
       document.addEventListener("touchend", (e) => {
         const now = Date.now();
-        if (now - lastTouchEnd <= 300) {
-          e.preventDefault();
-        }
+        if (now - lastTouchEnd <= 300) e.preventDefault();
         lastTouchEnd = now;
       }, { passive: false });
 
