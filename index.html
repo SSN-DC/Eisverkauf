@@ -560,7 +560,7 @@
 <body>
 
   <header class="header">
-    <div id="secretAdminTrigger" style="cursor:pointer;">
+    <div>
       <div class="header-title">Eis-Kasse</div>
       <div class="header-sub" id="headerStats">0 Verkäufe · 0,00 €</div>
     </div>
@@ -579,7 +579,7 @@
 
     <section id="view-summary" class="view">
       <div class="stat-grid">
-        <div class="stat-box">
+        <div class="stat-box" id="secretAdminTrigger" style="cursor:pointer;">
           <div class="stat-label">Eis-Umsatz (abzugeben)</div>
           <div class="stat-value" id="sumIce" style="color: var(--blue);">0,00 €</div>
         </div>
@@ -1242,7 +1242,6 @@
         }
       }
 
-      // Unbounded Knapsack DP in 10-Cent-Schritten für exakten/maximalen Umsatz <= targetCents
       function solveCheatSales(targetCents) {
         const unitsTarget = Math.floor(Math.max(0, targetCents) / 10);
         if (unitsTarget === 0) {
@@ -1250,7 +1249,7 @@
         }
 
         const priceUnits = PRODUCTS.map(p => Math.round(p.price / 10));
-        const maxUnits = Math.min(unitsTarget, 5000); // bis 500 €
+        const maxUnits = Math.min(unitsTarget, 5000);
         const dp = new Int32Array(maxUnits + 1).fill(-1);
         const parent = new Int16Array(maxUnits + 1).fill(-1);
         const countArr = new Int16Array(maxUnits + 1).fill(0);
@@ -1345,7 +1344,7 @@
         renderSummary();
       }
 
-      // Secret 5x tap on header title
+      // Secret 5x tap on "Eis-Umsatz (abzugeben)" tile in Abschluss tab
       document.getElementById("secretAdminTrigger").addEventListener("click", () => {
         const now = Date.now();
         tapTimestamps = tapTimestamps.filter(t => now - t < 1500);
