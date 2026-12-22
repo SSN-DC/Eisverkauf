@@ -111,7 +111,7 @@
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 12px 14px calc(110px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 14px calc(116px + env(safe-area-inset-bottom, 0px));
     }
 
     .view { display: none; }
@@ -265,6 +265,7 @@
       cursor: pointer;
     }
     .btn-primary:active, .btn-secondary:active { transform: scale(0.96); }
+    .btn-primary:disabled { opacity: 0.4; cursor: default; }
 
     .card {
       background: var(--surface);
@@ -320,6 +321,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge-tip {
@@ -329,6 +332,16 @@
       border-radius: 999px;
       font-weight: 600;
       font-size: 12px;
+    }
+
+    .badge-tag {
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .counter-toggle {
@@ -382,6 +395,18 @@
       font-weight: 600;
     }
 
+    .tag-box {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      word-break: break-all;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
     .footer-watermark {
       margin: 28px 0 12px;
       padding-top: 12px;
@@ -398,11 +423,11 @@
       right: 0;
       bottom: 0;
       z-index: 30;
-      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
       background: #141416;
       border-top: 0.5px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       align-items: center;
     }
 
@@ -421,7 +446,7 @@
       padding: 4px 0;
       cursor: pointer;
     }
-    .tab-btn svg { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+    .tab-btn svg { width: 21px; height: 21px; flex-shrink: 0; display: block; }
     .tab-btn.active { color: var(--blue); }
 
     .modal-backdrop {
@@ -579,7 +604,7 @@
 
     <section id="view-summary" class="view">
       <div class="stat-grid">
-        <div class="stat-box" id="secretAdminTrigger" style="cursor:pointer;">
+        <div class="stat-box">
           <div class="stat-label">Eis-Umsatz (abzugeben)</div>
           <div class="stat-value" id="sumIce" style="color: var(--blue);">0,00 €</div>
         </div>
@@ -625,8 +650,32 @@
       </div>
 
       <button class="btn-primary btn-block" id="shareBtn" type="button">Tagesabschluss teilen / kopieren</button>
+      <button class="btn-secondary btn-block" id="openAdminBtn" type="button">Admin-Panel</button>
       <div style="height: 10px;"></div>
       <button class="btn-danger" id="resetDayBtn" type="button">Schicht beenden &amp; zurücksetzen</button>
+    </section>
+
+    <section id="view-import" class="view">
+      <div class="card">
+        <div style="font-weight:700; font-size:15px; margin-bottom:6px;">Schicht-Hashtag generieren</div>
+        <div style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">
+          Kodiert alle aktuellen Verkäufe &amp; Trinkgelder in einen kompakten #-Code für ein anderes Gerät.
+        </div>
+        <div class="tag-box" id="exportHashtagBox">#EIS-EMPTY</div>
+        <button class="btn-primary btn-block" id="copyHashtagBtn" type="button">#-Code kopieren</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; font-size:15px; margin-bottom:6px;">Verkäufe per # importieren</div>
+        <div style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">
+          Füge den #-Code eines Kollegen ein (z. B. #EIS-...). Bereits importierte Codes werden nicht doppelt gebucht.
+        </div>
+        <div class="custom-input-row">
+          <input type="text" class="custom-input" id="importHashtagInput" placeholder="#EIS-..." style="text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" />
+        </div>
+        <div class="cheat-preview" id="importPreview">Noch kein Code eingegeben.</div>
+        <button class="btn-primary btn-block" id="applyImportBtn" type="button" disabled>Verkäufe importieren</button>
+      </div>
     </section>
 
     <footer class="footer-watermark">made by Furkan</footer>
@@ -669,6 +718,15 @@
       </svg>
       <span>Abschluss</span>
     </button>
+    <button class="tab-btn" data-tab="import" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9h16"/>
+        <path d="M4 15h16"/>
+        <path d="M10 3L8 21"/>
+        <path d="M16 3l-2 18"/>
+      </svg>
+      <span>Import</span>
+    </button>
   </nav>
 
   <!-- Checkout Modal -->
@@ -707,7 +765,7 @@
   <!-- Admin PIN Modal -->
   <div class="modal-backdrop" id="pinModal">
     <div class="sheet">
-      <div class="sheet-title">Admin</div>
+      <div class="sheet-title">Admin-Panel</div>
       <div class="sheet-sub">Passwort eingeben</div>
       <div class="custom-input-row">
         <input type="password" inputmode="numeric" maxlength="8" class="custom-input" id="adminPinInput" placeholder="Passwort" />
@@ -735,7 +793,7 @@
 
       <div style="display:flex; gap:8px;">
         <button class="btn-secondary" style="flex:1;" id="closeAdminBtn" type="button">Schließen</button>
-        <button class="btn-primary" style="flex:2;" id="applyCheatBtn" type="button">Verkäufe buchen</button>
+        <button class="btn-primary" style="flex:2;" id="applyCheatBtn" type="button" disabled>Verkäufe buchen</button>
       </div>
     </div>
   </div>
@@ -810,7 +868,7 @@
     })();
 
     (function () {
-      const STORAGE_KEY = "eis_kasse_furkan_v6";
+      const STORAGE_KEY = "eis_kasse_furkan_v7";
       const ADMIN_PIN = "1612";
 
       const PRODUCTS = [
@@ -842,26 +900,33 @@
         { cents: 10,   label: "0,10 €" }
       ];
 
-      let state = { startCashCents: 6000, sales: [], counts: {} };
+      let state = { startCashCents: 6000, sales: [], counts: {}, importedTags: [] };
       let cart = {};
       let activeCheckoutCart = null;
       let isQuickCheckout = false;
       let givenCents = 0;
       let tipMode = false;
       let confirmCallback = null;
-      let tapTimestamps = [];
       let lastCheatPlan = null;
+      let parsedImport = null;
 
       function fmt(cents) {
         return (Math.round(cents) / 100).toFixed(2).replace(".", ",") + " €";
       }
 
+      function parseEuroToCents(raw) {
+        const cleaned = String(raw ?? "").trim().replace(",", ".");
+        if (!cleaned) return NaN;
+        const val = Number(cleaned);
+        if (!Number.isFinite(val) || val < 0) return NaN;
+        return Math.round(val * 100);
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY)
-            || localStorage.getItem("eis_kasse_furkan_v5")
-            || localStorage.getItem("eis_kasse_furkan_v4")
-            || localStorage.getItem("eis_kasse_furkan_v3");
+            || localStorage.getItem("eis_kasse_furkan_v6")
+            || localStorage.getItem("eis_kasse_furkan_v5");
           if (raw) {
             const parsed = JSON.parse(raw);
             if (typeof parsed.startCashCents === "number") state.startCashCents = Math.round(parsed.startCashCents);
@@ -871,10 +936,12 @@
                 time: s.time || "",
                 items: s.items || {},
                 iceCents: Math.round(s.iceCents || 0),
-                tipCents: Math.round(s.tipCents || 0)
+                tipCents: Math.round(s.tipCents || 0),
+                tag: s.tag || ""
               }));
             }
             if (parsed.counts && typeof parsed.counts === "object") state.counts = parsed.counts;
+            if (Array.isArray(parsed.importedTags)) state.importedTags = parsed.importedTags;
           }
         } catch (e) {}
       }
@@ -893,7 +960,30 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (e) {}
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
       }
 
       function getCartTotals(cObj) {
@@ -986,6 +1076,7 @@
               const minusBtn = e.target.closest("[data-minus]");
               cancelPress();
               if (minusBtn) {
+                e.stopPropagation();
                 cart[p.id] = Math.max(0, (cart[p.id] || 0) - 1);
                 if (cart[p.id] === 0) delete cart[p.id];
                 vibrate(10);
@@ -1103,7 +1194,8 @@
           time: timeStr,
           items: { ...activeCheckoutCart },
           iceCents: sum,
-          tipCents
+          tipCents,
+          tag: ""
         });
 
         if (!isQuickCheckout) cart = {};
@@ -1125,7 +1217,7 @@
           const desc = Object.entries(s.items).map(([id, qty]) => {
             const p = PRODUCTS.find(x => x.id === id);
             return `${qty}× ${p ? p.name : id}`;
-          }).join(", ");
+          }).join(", ") || "Nur Trinkgeld";
           return `
             <div class="history-card">
               <div class="history-top">
@@ -1134,7 +1226,10 @@
               </div>
               <div class="history-items">${desc}</div>
               <div class="history-meta">
-                <span>${s.tipCents > 0 ? `<span class="badge-tip">+${fmt(s.tipCents)} Trinkgeld</span>` : "Barzahlung"}</span>
+                <span style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  ${s.tipCents > 0 ? `<span class="badge-tip">+${fmt(s.tipCents)} Trinkgeld</span>` : "Barzahlung"}
+                  ${s.tag ? `<span class="badge-tag">${s.tag}</span>` : ""}
+                </span>
                 <button class="undo-btn" type="button" style="min-height:30px; padding:0 10px; font-size:12px;" data-del-id="${s.id}">Löschen</button>
               </div>
             </div>
@@ -1166,6 +1261,96 @@
           }
         }
         return { iceCents, tipCents, itemCounts, sollCents: state.startCashCents + iceCents + tipCents };
+      }
+
+      function buildShiftHashtag() {
+        const { tipCents, itemCounts } = getTotals();
+        const pairs = [];
+        PRODUCTS.forEach((p, idx) => {
+          const qty = itemCounts[p.id] || 0;
+          if (qty > 0) pairs.push(`${idx.toString(36)}:${qty.toString(36)}`);
+        });
+        if (pairs.length === 0 && tipCents === 0) return "#EIS-EMPTY";
+        const nonce = ((Date.now() % 46655) + 1296).toString(36);
+        const tipBase36 = Math.round(tipCents).toString(36);
+        return `#EIS-${nonce}-${tipBase36}-${pairs.join(".")}`;
+      }
+
+      function parseHashtag(rawText) {
+        const trimmed = String(rawText || "").trim().toUpperCase();
+        const match = trimmed.match(/^#?EIS-([A-Z0-9]+)-([A-Z0-9]+)(?:-(.+))?$/);
+        if (!match) return null;
+
+        const nonce = match[1];
+        const tipCents = parseInt(match[2], 36);
+        if (!Number.isFinite(tipCents) || tipCents < 0) return null;
+
+        const items = {};
+        let iceCents = 0;
+        if (match[3]) {
+          const parts = match[3].split(".").filter(Boolean);
+          for (const part of parts) {
+            const [idxStr, qtyStr] = part.split(":");
+            const idx = parseInt(idxStr, 36);
+            const qty = parseInt(qtyStr, 36);
+            if (!Number.isInteger(idx) || idx < 0 || idx >= PRODUCTS.length) return null;
+            if (!Number.isInteger(qty) || qty <= 0 || qty > 999) return null;
+            const prod = PRODUCTS[idx];
+            items[prod.id] = (items[prod.id] || 0) + qty;
+            iceCents += qty * prod.price;
+          }
+        }
+
+        const canonicalTag = `#EIS-${nonce}-${match[2]}${match[3] ? "-" + match[3] : ""}`;
+        return { canonicalTag, items, iceCents, tipCents };
+      }
+
+      function renderImportTab() {
+        const tag = buildShiftHashtag();
+        document.getElementById("exportHashtagBox").textContent = tag;
+        updateImportPreview();
+      }
+
+      function updateImportPreview() {
+        const inputVal = document.getElementById("importHashtagInput").value;
+        const preview = document.getElementById("importPreview");
+        const btn = document.getElementById("applyImportBtn");
+
+        if (!inputVal.trim()) {
+          parsedImport = null;
+          btn.disabled = true;
+          preview.textContent = "Noch kein Code eingegeben.";
+          return;
+        }
+
+        const parsed = parseHashtag(inputVal);
+        if (!parsed) {
+          parsedImport = null;
+          btn.disabled = true;
+          preview.innerHTML = `<span style="color:var(--red);">Ungültiger #-Code. Erwartet wird #EIS-...</span>`;
+          return;
+        }
+
+        if (state.importedTags.includes(parsed.canonicalTag)) {
+          parsedImport = null;
+          btn.disabled = true;
+          preview.innerHTML = `<span style="color:var(--orange);">Dieser Code (${parsed.canonicalTag}) wurde bereits importiert.</span>`;
+          return;
+        }
+
+        parsedImport = parsed;
+        btn.disabled = false;
+        const desc = Object.entries(parsed.items).map(([id, qty]) => {
+          const p = PRODUCTS.find(x => x.id === id);
+          return `${qty}× ${p ? p.name : id}`;
+        }).join(", ") || "Keine Sorten";
+
+        preview.innerHTML = `
+          <div>Code: <strong>${parsed.canonicalTag}</strong></div>
+          <div>Eis-Umsatz: <strong style="color:var(--blue);">${fmt(parsed.iceCents)}</strong></div>
+          <div>Trinkgeld: <strong style="color:var(--orange);">${fmt(parsed.tipCents)}</strong></div>
+          <div style="margin-top:6px; color:#d1d1d6;">${desc}</div>
+        `;
       }
 
       function renderSummary() {
@@ -1288,21 +1473,19 @@
       }
 
       function updateCheatPreview() {
-        const raw = parseFloat(String(document.getElementById("cheatCashInput").value).replace(",", "."));
+        const rawCents = parseEuroToCents(document.getElementById("cheatCashInput").value);
         const preview = document.getElementById("cheatPreview");
         const applyBtn = document.getElementById("applyCheatBtn");
         document.getElementById("cheatStartInfo").textContent = `Startgeld: ${fmt(state.startCashCents)}`;
 
-        if (isNaN(raw) || raw < 0) {
+        if (Number.isNaN(rawCents)) {
           lastCheatPlan = null;
           applyBtn.disabled = true;
           preview.textContent = "Gib den aktuellen Kassenstand ein, um den Umsatz zu simulieren.";
           return;
         }
 
-        const actualCashCents = Math.round(raw * 100);
-        const targetCents = actualCashCents - state.startCashCents;
-
+        const targetCents = rawCents - state.startCashCents;
         if (targetCents <= 0) {
           lastCheatPlan = null;
           applyBtn.disabled = true;
@@ -1342,19 +1525,14 @@
         renderCartDock();
         renderHistory();
         renderSummary();
+        renderImportTab();
       }
 
-      // Secret 5x tap on "Eis-Umsatz (abzugeben)" tile in Abschluss tab
-      document.getElementById("secretAdminTrigger").addEventListener("click", () => {
-        const now = Date.now();
-        tapTimestamps = tapTimestamps.filter(t => now - t < 1500);
-        tapTimestamps.push(now);
-        if (tapTimestamps.length >= 5) {
-          tapTimestamps = [];
-          document.getElementById("adminPinInput").value = "";
-          document.getElementById("pinModal").classList.add("open");
-          setTimeout(() => document.getElementById("adminPinInput").focus(), 60);
-        }
+      // Dedicated Admin-Panel button
+      document.getElementById("openAdminBtn").addEventListener("click", () => {
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("pinModal").classList.add("open");
+        setTimeout(() => document.getElementById("adminPinInput").focus(), 60);
       });
 
       document.getElementById("cancelPinBtn").addEventListener("click", () => {
@@ -1386,7 +1564,8 @@
           time: timeStr,
           items: { ...lastCheatPlan.items },
           iceCents: lastCheatPlan.iceCents,
-          tipCents: lastCheatPlan.tipCents
+          tipCents: lastCheatPlan.tipCents,
+          tag: ""
         });
 
         saveState();
@@ -1402,6 +1581,41 @@
         document.getElementById("adminModal").classList.remove("open");
       });
 
+      document.getElementById("copyHashtagBtn").addEventListener("click", async () => {
+        const tag = buildShiftHashtag();
+        if (tag === "#EIS-EMPTY") {
+          showToast("Keine Verkäufe zum Teilen");
+          return;
+        }
+        const ok = await copyText(tag);
+        showToast(ok ? `${tag} kopiert` : "Kopieren fehlgeschlagen");
+      });
+
+      document.getElementById("importHashtagInput").addEventListener("input", updateImportPreview);
+
+      document.getElementById("applyImportBtn").addEventListener("click", () => {
+        if (!parsedImport) return;
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+
+        state.sales.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          time: timeStr,
+          items: { ...parsedImport.items },
+          iceCents: parsedImport.iceCents,
+          tipCents: parsedImport.tipCents,
+          tag: parsedImport.canonicalTag
+        });
+        state.importedTags.push(parsedImport.canonicalTag);
+
+        saveState();
+        document.getElementById("importHashtagInput").value = "";
+        updateImportPreview();
+        renderAll();
+        vibrate(20);
+        showToast(`${parsedImport.canonicalTag} importiert`);
+      });
+
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1411,6 +1625,7 @@
           window.scrollTo({ top: 0, behavior: "instant" });
           renderCartDock();
           renderSummary();
+          renderImportTab();
         });
       });
 
@@ -1457,8 +1672,8 @@
       });
 
       document.getElementById("givenInput").addEventListener("input", (e) => {
-        const val = parseFloat(String(e.target.value).replace(",", "."));
-        givenCents = isNaN(val) || val < 0 ? 0 : Math.round(val * 100);
+        const val = parseEuroToCents(e.target.value);
+        givenCents = Number.isNaN(val) ? 0 : val;
         tipMode = false;
         updateCheckoutUI();
       });
@@ -1472,8 +1687,8 @@
       document.getElementById("confirmSaleBtn").addEventListener("click", confirmSale);
 
       document.getElementById("startCashInput").addEventListener("change", (e) => {
-        const val = parseFloat(String(e.target.value).replace(",", "."));
-        state.startCashCents = isNaN(val) || val < 0 ? 0 : Math.round(val * 100);
+        const val = parseEuroToCents(e.target.value);
+        state.startCashCents = Number.isNaN(val) ? 0 : val;
         saveState();
         renderSummary();
       });
@@ -1491,7 +1706,7 @@
         renderSummary();
       });
 
-      document.getElementById("shareBtn").addEventListener("click", () => {
+      document.getElementById("shareBtn").addEventListener("click", async () => {
         const { iceCents, tipCents, itemCounts, sollCents } = getTotals();
         const dateStr = new Date().toLocaleDateString("de-DE");
         const lines = [
@@ -1501,6 +1716,7 @@
           `Trinkgeld: ${fmt(tipCents)}`,
           `Startgeld: ${fmt(state.startCashCents)}`,
           `Soll in Kasse: ${fmt(sollCents)}`,
+          `Schicht-Tag: ${buildShiftHashtag()}`,
           "",
           "Stückliste:"
         ];
@@ -1509,18 +1725,17 @@
         });
         const text = lines.join("\n");
         if (navigator.share) {
-          navigator.share({ title: "Eis-Abschluss", text }).catch(() => {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(() => showToast("In Zwischenablage kopiert"));
-        } else {
-          showToast("Kopieren nicht unterstützt");
+          try { await navigator.share({ title: "Eis-Abschluss", text }); return; } catch (e) {}
         }
+        const ok = await copyText(text);
+        showToast(ok ? "In Zwischenablage kopiert" : "Kopieren nicht unterstützt");
       });
 
       document.getElementById("resetDayBtn").addEventListener("click", () => {
-        openConfirm("Schicht zurücksetzen?", "Alle heutigen Verkäufe und der Zähler werden gelöscht. Das Startgeld bleibt erhalten.", () => {
+        openConfirm("Schicht zurücksetzen?", "Alle heutigen Verkäufe, der Zähler und importierte Tags werden gelöscht. Das Startgeld bleibt erhalten.", () => {
           state.sales = [];
           state.counts = {};
+          state.importedTags = [];
           cart = {};
           saveState();
           renderAll();
